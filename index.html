@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sovereign Overland LLC</title>
+<meta name="description" content="Sovereign Overland LLC is a Utah company that builds software and media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0B0A;
+    --surface: #141413;
+    --line: #262522;
+    --text: #F3F1EC;
+    --text-2: #B3AFA6;
+    --text-3: #8C887F;
+    --accent: #D2B271;
+    --topo: rgba(210, 178, 113, 0.07);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #EEECE7;
+      --surface: #F7F6F2;
+      --line: #DAD6CE;
+      --text: #151513;
+      --text-2: #4E4A43;
+      --text-3: #67625A;
+      --accent: #7A5D12;
+      --topo: rgba(122, 93, 18, 0.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--text); text-underline-offset: 3px; text-decoration-color: var(--accent); }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: 0.2px; text-decoration: none; }
+  .mark svg { flex-shrink: 0; }
+  nav { display: flex; gap: 20px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--text-2); }
+  nav a:hover { color: var(--text); }
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero .topo { position: absolute; inset: 0; color: var(--topo); pointer-events: none; }
+  .hero .wrap { position: relative; padding-top: 112px; padding-bottom: 112px; }
+  .eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 7vw, 72px); line-height: 1.04; font-weight: 600; letter-spacing: -1.5px; margin: 0; max-width: 14ch; text-wrap: balance; }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--text-2); max-width: 56ch; margin: 24px 0 0; text-wrap: pretty; }
+  section.block { border-bottom: 1px solid var(--line); }
+  section.block .wrap { padding-top: 72px; padding-bottom: 72px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-3); margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 12px; }
+  .card p { margin: 0; color: var(--text-2); }
+  .card ul { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); font-size: 15px; }
+  .card li { display: flex; gap: 10px; }
+  .card li::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); margin-top: 9px; flex-shrink: 0; }
+  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; align-items: start; }
+  .about p { margin: 0 0 16px; color: var(--text-2); max-width: 60ch; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; font-size: 15px; }
+  dt { color: var(--text-3); }
+  dd { margin: 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--text-3); }
+  @media (max-width: 560px) {
+    nav { gap: 14px; font-size: 14px; }
+    .hero .wrap { padding-top: 72px; padding-bottom: 72px; }
+    section.block .wrap { padding-top: 56px; padding-bottom: 56px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="Sovereign Overland LLC, home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 21 9.5 8l4.5 7.5L17 11l7 10H2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="19.5" cy="5.5" r="2" fill="var(--accent)"/></svg>
+      Sovereign Overland
+    </a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#company">Company</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M-50 420C150 360 260 470 430 400S700 260 880 330 1120 420 1260 360"/>
+        <path d="M-50 380C140 320 270 430 440 360S690 220 880 290 1130 380 1260 320"/>
+        <path d="M-50 340C130 280 280 390 450 320S680 180 880 250 1140 340 1260 280"/>
+        <path d="M-50 300C120 240 290 350 460 280S670 140 880 210 1150 300 1260 240"/>
+        <path d="M-50 260C110 200 300 310 470 240S660 100 880 170 1160 260 1260 200"/>
+        <path d="M-50 220C100 160 310 270 480 200S650 60 880 130 1170 220 1260 160"/>
+        <path d="M-50 470C160 410 250 520 420 450S710 310 880 380 1110 470 1260 410"/>
+        <path d="M-50 520C170 460 240 570 410 500S720 360 880 430 1100 520 1260 460"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow">Sovereign Overland LLC · Farmington, Utah</p>
+      <h1>Software and media, built in Utah.</h1>
+      <p class="lede">We build focused software for independent professionals and tell stories from the road. Owner-operated and private by default.</p>
+    </div>
+  </div>
+
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">What we do</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Software</h3>
+          <p>Mobile and web apps for professionals who run their own careers. Each one does a single job well and keeps the user's data theirs.</p>
+          <ul>
+            <li>iOS-first, designed and built in-house</li>
+            <li>Privacy by default: we don't sell user data</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Media</h3>
+          <p>Sovereign Overland is our travel and field-notes brand: overland routes, vehicle builds and the people met along the way across the American West.</p>
+          <ul>
+            <li>Overland routes and vehicle builds</li>
+            <li>The Sovereign Signal newsletter</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="company" aria-labelledby="company-h">
+    <div class="wrap about">
+      <div>
+        <h2 id="company-h">Company</h2>
+        <p>Sovereign Overland LLC is a Utah limited liability company, owner-operated and small on purpose: we build what we use and publish only what we stand behind.</p>
+      </div>
+      <dl>
+        <dt>Legal name</dt><dd>Sovereign Overland LLC</dd>
+        <dt>Entity</dt><dd>Utah limited liability company</dd>
+        <dt>Based in</dt><dd>Farmington, Utah, USA</dd>
+        <dt>Email</dt><dd><a href="mailto:hello@sovereignoverland.co">hello@sovereignoverland.co</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Contact</h2>
+      <p class="lede" style="margin-top:0">For partnerships, support or press, write to <a href="mailto:hello@sovereignoverland.co">hello@sovereignoverland.co</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sovereign Overland LLC. All rights reserved.</span>
+    <span>Farmington, Utah</span>
+  </div>
+</footer>
+</body>
+</html>
