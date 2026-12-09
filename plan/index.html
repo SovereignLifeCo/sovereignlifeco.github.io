@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Radio Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a printable card that a family tapes next to the radio
+   IDEA a laminated field card: bold channel tiles, writable blanks, one emergency script
+   PICTURE the channel tiles themselves, large and fill-in
+   COLOUR white paper, near-black ink, sandstone accent for EMERG, sky for check-ins
+   TYPE Chakra Petch titles + IBM Plex Sans text
+   LAYOUT one letter page: header, six tiles in a 3x2 grid, script and never-say side by side, footer */
+:root{color-scheme:light;--ink:#121816;--mute:#56625c;--line:#c9d1cc;--rock:#c9582f;--sky:#2c7f9b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+.page{max-width:820px;margin:0 auto;padding:28px max(4vw,16px)}
+h1,h2{font-family:"Chakra Petch",sans-serif;margin:0;line-height:1.05}
+h1{font-size:clamp(30px,5vw,40px)}h2{font-size:19px;margin-bottom:8px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:12px}
+.top p{margin:6px 0 0;color:var(--mute);max-width:34em}
+.blank{display:inline-block;min-width:9em;border-bottom:1.5px solid var(--ink);height:1.3em;vertical-align:bottom}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.tile{border:2px solid var(--ink);border-radius:10px;padding:12px}
+.tile b{font-family:"Chakra Petch",sans-serif;font-size:22px;display:block}
+.tile small{color:var(--mute);display:block;margin:2px 0 10px}
+.tile .line{border-bottom:1.5px solid var(--ink);height:26px;margin-top:4px}
+.tile.em{border-color:var(--rock)}.tile.em b{color:var(--rock)}
+.tile.ck{border-color:var(--sky)}.tile.ck b{color:var(--sky)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:14px}
+.script{font-size:17px;font-weight:600}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin-top:14px;align-items:end}
+.rows span{white-space:nowrap}.rows i{border-bottom:1.5px solid var(--ink);height:22px}
+footer{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media print{.page{padding:0}@page{margin:12mm}}
+</style></head><body><div class="page">
+<div class="top"><div><h1>Our Family Radio Plan</h1><p>Fill this in together, then tape it next to the radio. If phones and power go down, this is what we do.</p></div>
+<div style="align-self:end">Call sign <span class="blank"></span></div></div>
+<div class="grid">
+<div class="tile"><b>HOME</b><small>Everyday talk. Start here.</small>Channel and code<div class="line"></div></div>
+<div class="tile"><b>BACKUP</b><small>Move here if HOME is busy.</small>Channel and code<div class="line"></div></div>
+<div class="tile"><b>LONG</b><small>Vehicles and base radio, up to 50 W.</small>Channel<div class="line"></div></div>
+<div class="tile"><b>REPEATER</b><small>Reaches across town.</small>Name and channel<div class="line"></div></div>
+<div class="tile ck"><b>CHECK-INS</b><small>Radios on, first 10 minutes.</small>Times<div class="line"></div></div>
+<div class="tile em"><b>EMERG</b><small>Last resort. Strangers can hear and help.</small>GMRS channel 20, no code</div>
+</div>
+<div class="two">
+<div class="box"><h2>The emergency call</h2><p class="script">"Emergency. Emergency. This is [name]. I am at [place]. [What happened]. I need [help]. Over."</p><p>Then let go and listen. Repeat slowly if no one answers. If a phone works, call 911 first.</p></div>
+<div class="box"><h2>Never say on the air</h2><ul><li>Full names and our address</li><li>When the house is empty</li><li>What we have stored, or where</li><li>Passwords or account numbers</li></ul><p style="margin-top:8px;color:var(--mute)">Privacy codes are not a lock. Anyone with a scanner can hear us.</p></div>
+</div>
+<div class="rows">
+<span>If nobody answers</span><i></i>
+<span>Meeting place</span><i></i>
+<span>Backup place</span><i></i>
+<span>Licensed hams in the family</span><i></i>
+<span>Radios charged on</span><i></i>
+</div>
+<footer><span>Sovereign Overland · Family Radio Plan</span><span>Estimates, not promises. Test everything before you need it.</span></footer>
+</div></body></html>

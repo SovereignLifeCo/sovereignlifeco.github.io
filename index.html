@@ -1,173 +1,299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sovereign Overland LLC</title>
-<meta name="description" content="Sovereign Overland LLC is a Utah company that builds software and media.">
+<title>Sovereign Overland · Family radio, home security and overland readiness</title>
+<meta name="description" content="Learn family radio, home network security, overland rigs and home preparedness from real builds you can test yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0B0B0A;
-    --surface: #141413;
-    --line: #262522;
-    --text: #F3F1EC;
-    --text-2: #B3AFA6;
-    --text-3: #8C887F;
-    --accent: #D2B271;
-    --topo: rgba(210, 178, 113, 0.07);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #EEECE7;
-      --surface: #F7F6F2;
-      --line: #DAD6CE;
-      --text: #151513;
-      --text-2: #4E4A43;
-      --text-3: #67625A;
-      --accent: #7A5D12;
-      --topo: rgba(122, 93, 18, 0.08);
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, system-ui, -apple-system, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--text); text-underline-offset: 3px; text-decoration-color: var(--accent); }
-  a:hover { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  header { border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-  .mark { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: 0.2px; text-decoration: none; }
-  .mark svg { flex-shrink: 0; }
-  nav { display: flex; gap: 20px; font-size: 15px; }
-  nav a { text-decoration: none; color: var(--text-2); }
-  nav a:hover { color: var(--text); }
-  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .hero .topo { position: absolute; inset: 0; color: var(--topo); pointer-events: none; }
-  .hero .wrap { position: relative; padding-top: 112px; padding-bottom: 112px; }
-  .eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-  h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 7vw, 72px); line-height: 1.04; font-weight: 600; letter-spacing: -1.5px; margin: 0; max-width: 14ch; text-wrap: balance; }
-  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--text-2); max-width: 56ch; margin: 24px 0 0; text-wrap: pretty; }
-  section.block { border-bottom: 1px solid var(--line); }
-  section.block .wrap { padding-top: 72px; padding-bottom: 72px; }
-  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-3); margin: 0 0 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
-  .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px; margin: 0 0 12px; }
-  .card p { margin: 0; color: var(--text-2); }
-  .card ul { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); font-size: 15px; }
-  .card li { display: flex; gap: 10px; }
-  .card li::before { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); margin-top: 9px; flex-shrink: 0; }
-  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; align-items: start; }
-  .about p { margin: 0 0 16px; color: var(--text-2); max-width: 60ch; }
-  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; font-size: 15px; }
-  dt { color: var(--text-3); }
-  dd { margin: 0; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--text-3); }
-  @media (max-width: 560px) {
-    nav { gap: 14px; font-size: 14px; }
-    .hero .wrap { padding-top: 72px; padding-bottom: 72px; }
-    section.block .wrap { padding-top: 56px; padding-bottom: 56px; }
-  }
+/* VOICE occasion: a brand site, calm and capable, built for people who like to test things
+   IDEA a field radio card read at night: layered desert ridges, a truck, rings reaching a peak tower
+   PICTURE full-bleed night scene across the first screen, rings pulsing from the truck's antenna to the tower
+   COLOUR fixed night palette: juniper-black ground, red-rock sandstone accent, dawn-sky blue support, bone ink
+   TYPE Chakra Petch (instrument lettering) for titles + IBM Plex Sans for text
+   LAYOUT scene full width with the title in its quiet sky corner; bands below in two and four columns; phone stacks title, scene, actions */
+:root{color-scheme:dark;--bg:#0b1310;--bg2:#111c18;--panel:#15231e;--line:#27392f;--ink:#eef0e8;--mute:#a9b5ab;--rock:#e2774a;--rock2:#b9532e;--sky:#8fcbe0;--good:#9fd6a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:28px;height:28px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.pri{background:var(--rock);color:#1a0d06}
+.btn.pri:hover{background:#ef8a5e}
+.btn.sec{border-color:var(--line);color:var(--ink);background:var(--panel)}
+.btn.sec:hover{border-color:var(--mute)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{position:relative;min-height:min(92svh,820px);display:grid;align-items:start;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;z-index:1;max-width:620px;padding:clamp(40px,7vw,96px) max(5vw,16px) 0}
+.hero p.lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink);max-width:34em;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ring{fill:none;stroke:var(--sky);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.ring{animation:pulse 4.5s ease-out infinite}.ring.r2{animation-delay:1.5s}.ring.r3{animation-delay:3s}.blink{animation:blink 2.2s steps(1) infinite}}
+@media (prefers-reduced-motion:reduce){.ring{opacity:.35}}
+@keyframes pulse{0%{transform:scale(.15);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes blink{50%{opacity:.15}}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.track{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.track svg{width:44px;height:44px;margin-bottom:12px}
+.track p{color:var(--mute);font-size:16px}
+.track ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.track li{margin:4px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.price{font-family:"Chakra Petch",sans-serif;font-size:44px;font-weight:700;color:var(--rock);white-space:nowrap}
+.price small{font-size:16px;color:var(--mute);font-weight:500;font-family:"IBM Plex Sans",sans-serif}
+.checks{list-style:none;padding:0;margin:14px 0}
+.checks li{padding:6px 0 6px 30px;position:relative;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+.muted{color:var(--mute)}
+form.sub{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+form.sub label{flex:1 1 100%;font-size:15px;color:var(--mute)}
+form.sub input{flex:1 1 240px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#0c1613;color:var(--ink);font:16px "IBM Plex Sans",sans-serif}
+.note{font-size:15px;color:var(--good);min-height:1.4em;margin-top:8px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:24px}
+.plan .card h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.plan .card .price{font-size:34px}
+.radio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.chan{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0c1613}
+.chan b{font-family:"Chakra Petch",sans-serif;font-size:18px;color:var(--sky)}
+.chan span{display:block;font-size:14px;color:var(--mute)}
+.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.faq h3{font-size:19px;margin-bottom:8px}
+.faq p{color:var(--mute);font-size:16px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.preview{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.split,.plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{min-height:0;display:block}.hero svg.scene{position:relative;height:300px;display:block}.hero .copy{padding-bottom:8px}.tracks{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 </style>
+<link rel="canonical" href="https://sovereignoverland.co/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1310'/%3E%3Cpath d='M3 26 L12 12 L17 19 L21 14 L29 26 Z' fill='%23e2774a'/%3E%3Ccircle cx='21' cy='7' r='2' fill='%238fcbe0'/%3E%3Cpath d='M16 7a5 5 0 0 1 10 0' fill='none' stroke='%238fcbe0' stroke-width='1.6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1310">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sovereign Overland">
+<meta property="og:title" content="Sovereign Overland: family radio, home security and overland readiness">
+<meta property="og:description" content="Learn family radio, home network security, overland rigs and home preparedness from real builds you can test yourself.">
+<meta property="og:url" content="https://sovereignoverland.co/">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="mark" href="#top" aria-label="Sovereign Overland LLC, home">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 21 9.5 8l4.5 7.5L17 11l7 10H2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="19.5" cy="5.5" r="2" fill="var(--accent)"/></svg>
-      Sovereign Overland
-    </a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#company">Company</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<nav>
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 L12 12 L17 19 L21 14 L29 26 Z" fill="#e2774a"/><circle cx="21" cy="7" r="2" fill="#8fcbe0"/><path d="M16 7a5 5 0 0 1 10 0M13 7a8 8 0 0 1 16 0" fill="none" stroke="#8fcbe0" stroke-width="1.6"/></svg>Sovereign Overland</a>
+  <div class="links"><a href="#tracks">What I teach</a><a href="#guide">Comms guide</a><a href="#consults">Consults</a><a href="#signal">Newsletter</a></div>
+  <a class="btn pri" href="#signal">Free radio plan</a>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1400 820" preserveAspectRatio="xMidYMax slice" aria-label="A pickup truck at night in red-rock desert, sending radio rings toward a tower on a distant peak">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d0b"/><stop offset=".62" stop-color="#10221f"/><stop offset="1" stop-color="#1d3a3a"/></linearGradient>
+      <linearGradient id="mesa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9532e"/><stop offset="1" stop-color="#6e2f1a"/></linearGradient>
+      <linearGradient id="mesaLit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2774a"/><stop offset="1" stop-color="#b9532e"/></linearGradient>
+    </defs>
+    <rect width="1400" height="820" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <path d="M0 520 L140 470 L260 500 L420 430 L560 470 L700 400 L840 455 L980 390 L1120 440 L1260 410 L1400 450 L1400 820 L0 820Z" fill="#1a2c2a"/>
+    <path d="M1040 300 L1080 300 L1084 250 L1076 250 Z" fill="#30413c"/>
+    <path d="M900 560 L960 330 L1150 330 L1200 560 Z" fill="url(#mesa)"/>
+    <path d="M960 330 L1150 330 L1146 352 L962 352 Z" fill="url(#mesaLit)"/>
+    <path d="M1150 330 L1200 560 L1172 560 L1132 352 Z" fill="#5a2514" opacity=".8"/>
+    <line x1="1060" y1="330" x2="1060" y2="236" stroke="#9fb3ad" stroke-width="3"/>
+    <path d="M1048 330 L1060 250 L1072 330" fill="none" stroke="#9fb3ad" stroke-width="2"/>
+    <circle class="blink" cx="1060" cy="232" r="5" fill="#ff5a4a"/>
+    <path d="M0 610 L180 560 L330 590 L520 540 L700 600 L880 560 L1060 610 L1240 570 L1400 600 L1400 820 L0 820Z" fill="#132320"/>
+    <path d="M0 700 Q350 640 700 690 T1400 670 L1400 820 L0 820Z" fill="#0b1512"/>
+    <g transform="translate(560 640)">
+      <ellipse cx="120" cy="66" rx="150" ry="10" fill="#050a08" opacity=".7"/>
+      <path d="M0 50 L6 22 L60 18 L92 -6 L168 -6 L178 18 L236 22 L244 50 Z" fill="#1d2b28"/>
+      <path d="M100 -2 L162 -2 L170 16 L94 16 Z" fill="#30474a"/>
+      <rect x="182" y="2" width="58" height="4" fill="#3c4f4a"/>
+      <path d="M186 2 L190 -18 M236 2 L232 -18 M188 -16 L234 -16" stroke="#3c4f4a" stroke-width="4" fill="none"/>
+      <line x1="150" y1="-6" x2="150" y2="-58" stroke="#a9b5ab" stroke-width="2"/>
+      <rect x="0" y="34" width="244" height="3" fill="#e2774a" opacity=".55"/>
+      <circle cx="50" cy="52" r="20" fill="#060c0a"/><circle cx="50" cy="52" r="9" fill="#2b3a36"/>
+      <circle cx="196" cy="52" r="20" fill="#060c0a"/><circle cx="196" cy="52" r="9" fill="#2b3a36"/>
+      <circle cx="238" cy="30" r="5" fill="#f6e3a4"/>
+    </g>
+    <g transform="translate(710 582)">
+      <circle class="ring r1" r="420"/><circle class="ring r2" r="420"/><circle class="ring r3" r="420"/>
+    </g>
+  </svg>
+  <div class="copy">
+    <h1>Preparedness you can test, on the trail and at home</h1>
+    <p class="lede">I build the radios, rigs and home systems my family relies on, then show you how each one works so you can build your own and know it works before you need it.</p>
+    <div class="cta"><a class="btn pri" href="#signal">Get the free radio plan</a><a class="btn sec" href="#consults">Book a consult</a></div>
   </div>
 </header>
 
-<main id="top">
-  <div class="hero">
-    <svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M-50 420C150 360 260 470 430 400S700 260 880 330 1120 420 1260 360"/>
-        <path d="M-50 380C140 320 270 430 440 360S690 220 880 290 1130 380 1260 320"/>
-        <path d="M-50 340C130 280 280 390 450 320S680 180 880 250 1140 340 1260 280"/>
-        <path d="M-50 300C120 240 290 350 460 280S670 140 880 210 1150 300 1260 240"/>
-        <path d="M-50 260C110 200 300 310 470 240S660 100 880 170 1160 260 1260 200"/>
-        <path d="M-50 220C100 160 310 270 480 200S650 60 880 130 1170 220 1260 160"/>
-        <path d="M-50 470C160 410 250 520 420 450S710 310 880 380 1110 470 1260 410"/>
-        <path d="M-50 520C170 460 240 570 410 500S720 360 880 430 1100 520 1260 460"/>
-      </g>
-    </svg>
-    <div class="wrap">
-      <p class="eyebrow">Sovereign Overland LLC · Farmington, Utah</p>
-      <h1>Software and media, built in Utah.</h1>
-      <p class="lede">We build focused software for independent professionals and tell stories from the road. Owner-operated and private by default.</p>
+<section class="band" id="tracks"><div class="wrap">
+  <h2>Four things I teach</h2>
+  <p class="muted" style="max-width:46em;margin-top:12px">Every lesson comes from gear I actually run. You see what I bought, what failed, and how to check it yourself.</p>
+  <div class="tracks">
+    <article class="track">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="14" y="14" width="16" height="26" rx="3" fill="#8fcbe0"/><line x1="26" y1="14" x2="26" y2="3" stroke="#8fcbe0" stroke-width="3"/><rect x="17" y="18" width="10" height="6" fill="#0b1310"/></svg>
+      <h3>Family comms</h3>
+      <p>GMRS and ham radio, set up so the whole family can actually use it.</p>
+      <ul><li>Which license covers who</li><li>Channel plans and check-in times</li><li>Repeaters and realistic range</li></ul>
+    </article>
+    <article class="track">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L38 10 V22 C38 32 30 38 22 41 C14 38 6 32 6 22 V10 Z" fill="#9fd6a8"/><path d="M15 22 L20 27 L30 16" stroke="#0b1310" stroke-width="3.5" fill="none"/></svg>
+      <h3>Home network and security</h3>
+      <p>A home network you can watch and understand, explained without exposing mine.</p>
+      <ul><li>Segmenting smart devices</li><li>Seeing what talks to what</li><li>Backups that survive a bad day</li></ul>
+    </article>
+    <article class="track">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 30 L6 20 L16 19 L21 12 L33 12 L35 19 L41 20 L41 30 Z" fill="#e2774a"/><circle cx="12" cy="31" r="5" fill="#0b1310" stroke="#e2774a" stroke-width="2"/><circle cx="33" cy="31" r="5" fill="#0b1310" stroke="#e2774a" stroke-width="2"/></svg>
+      <h3>Overland rigs</h3>
+      <p>Building a truck for remote travel, one system at a time.</p>
+      <ul><li>Radios and antennas in the cab</li><li>Racks, storage and weight</li><li>Planning solo trips safely</li></ul>
+    </article>
+    <article class="track">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 22 L22 8 L38 22 V39 H6 Z" fill="#f2d48a"/><rect x="18" y="27" width="8" height="12" fill="#0b1310"/><circle cx="31" cy="15" r="3" fill="#8fcbe0"/></svg>
+      <h3>Home preparedness</h3>
+      <p>Plans for outages, storms and the days when the phones stop working.</p>
+      <ul><li>Power and water basics</li><li>Family meeting and check-in plans</li><li>What to test every month</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="band alt" id="signal"><div class="wrap split">
+  <div>
+    <h2>Free family radio plan</h2>
+    <p style="margin-top:14px">A one-page plan you print and tape next to the radio: home and backup channels, check-in times, the emergency call script and what never to say on the air. Join the Sovereign Signal newsletter and it lands in your inbox.</p>
+    <form class="sub" id="subForm" data-buttondown="" method="post" target="_blank">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <button class="btn pri" type="submit">Send me the plan</button>
+    </form>
+    <p class="note" id="subNote" role="status"></p>
+    <p class="muted" style="font-size:15px">One email a week at most. Builds, lessons, and gear I'd buy again. Unsubscribe any time.</p>
+  </div>
+  <div class="card" aria-label="Preview of the radio plan">
+    <h3>What's on the plan</h3>
+    <div class="radio">
+      <div class="chan"><b>Home</b><span>Your everyday channel and privacy code</span></div>
+      <div class="chan"><b>Backup</b><span>Where everyone moves if home is busy</span></div>
+      <div class="chan"><b>Long range</b><span>The 50 W channel for vehicles</span></div>
+      <div class="chan"><b>Check-ins</b><span>Three set times, first 10 minutes</span></div>
+      <div class="chan"><b>Emergency</b><span>Who, where, what happened, what you need</span></div>
+      <div class="chan"><b>Off the air</b><span>Names, addresses, when the house is empty</span></div>
     </div>
   </div>
+</div></section>
 
-  <section class="block" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <h2 id="work-h">What we do</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Software</h3>
-          <p>Mobile and web apps for professionals who run their own careers. Each one does a single job well and keeps the user's data theirs.</p>
-          <ul>
-            <li>iOS-first, designed and built in-house</li>
-            <li>Privacy by default: we don't sell user data</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Media</h3>
-          <p>Sovereign Overland is our travel and field-notes brand: overland routes, vehicle builds and the people met along the way across the American West.</p>
-          <ul>
-            <li>Overland routes and vehicle builds</li>
-            <li>The Sovereign Signal newsletter</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="company" aria-labelledby="company-h">
-    <div class="wrap about">
-      <div>
-        <h2 id="company-h">Company</h2>
-        <p>Sovereign Overland LLC is a Utah limited liability company, owner-operated and small on purpose: we build what we use and publish only what we stand behind.</p>
-      </div>
-      <dl>
-        <dt>Legal name</dt><dd>Sovereign Overland LLC</dd>
-        <dt>Entity</dt><dd>Utah limited liability company</dd>
-        <dt>Based in</dt><dd>Farmington, Utah, USA</dd>
-        <dt>Email</dt><dd><a href="mailto:hello@sovereignoverland.co">hello@sovereignoverland.co</a></dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="block" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <h2 id="contact-h">Contact</h2>
-      <p class="lede" style="margin-top:0">For partnerships, support or press, write to <a href="mailto:hello@sovereignoverland.co">hello@sovereignoverland.co</a>.</p>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Sovereign Overland LLC. All rights reserved.</span>
-    <span>Farmington, Utah</span>
+<section class="band" id="guide"><div class="wrap split">
+  <div>
+    <h2>The Family and Trail Comms Starter Guide</h2>
+    <p style="margin-top:14px">The full version of the system I built for my own family, rewritten so you can set up yours in a weekend. Plain words, no jargon you have to look up.</p>
+    <ul class="checks">
+      <li>Pick the right radios and license for your family</li>
+      <li>Program a channel plan everyone can follow</li>
+      <li>Find and test the repeaters near you</li>
+      <li>Set realistic range expectations at home and on the trail</li>
+      <li>Run a grid-down check-in plan in layers</li>
+      <li>Fill-in-the-blank radio cards for each person</li>
+    </ul>
   </div>
-</footer>
+  <div class="card">
+    <div class="price">$24 <small>PDF guide</small></div>
+    <p class="muted" style="margin-top:8px">Printable, with fill-in pages for your channels, call signs and meeting places.</p>
+    <a class="btn pri" id="buyBtn" href="#" style="width:100%;margin-top:10px">Get the guide</a>
+    <p class="preview">Preview: checkout, booking and signup connect at launch.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="consults"><div class="wrap">
+  <h2>Work through your plan with me</h2>
+  <p class="muted" style="max-width:46em;margin-top:12px">One-on-one help with radios, a home network you can trust, an overland build or a household readiness plan. I take two consults a week so each one gets real attention.</p>
+  <div class="plan">
+    <div class="card">
+      <h3>Video session <span class="price">$125</span></h3>
+      <p class="muted">60 minutes on a video call. Bring your gear list, your questions or your half-built plan. You leave with clear next steps in writing.</p>
+      <a class="btn sec" id="bookCall" href="#">Book a session</a>
+    </div>
+    <div class="card">
+      <h3>Written plan <span class="price">$350</span></h3>
+      <p class="muted">A short intake call, then a written plan built for your family: radios and channels, check-ins, power and water, and what to test each month.</p>
+      <a class="btn sec" id="bookPlan" href="#">Request a plan</a>
+    </div>
+  </div>
+  <p class="muted" style="font-size:15px;margin-top:18px">Consults are education and planning. I don't do licensed electrical or radio installation work, legal advice, or emergency response.</p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>Who's teaching</h2>
+    <p style="margin-top:14px">I'm Logan. I drove 6,500 miles solo through 13 national parks, built my family a radio network with a printed handbook, and keep tinkering with the home systems that keep us running. I teach what I've tested and say plainly what I haven't.</p>
+    <p class="muted">You'll never see where I live, what I store, or how my own network is laid out. Good preparedness starts with keeping that private, and I'll show you how to do the same.</p>
+  </div>
+  <div class="faq" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+    <div><h3>Do I need a license?</h3><p>Listening never needs one. GMRS covers most of a family with one license and no exam. Ham radio needs a short multiple-choice test.</p></div>
+    <div><h3>Is this for beginners?</h3><p>Yes. Every track starts from zero and builds up, and the guide assumes you've never held a radio.</p></div>
+    <div><h3>Will this get political?</h3><p>No. It's practical skills and gear for keeping your people connected and ready.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+  <h2 style="max-width:18em">Start with the free radio plan</h2>
+  <a class="btn pri" href="#signal">Send me the plan</a>
+</div></section>
+
+
+<section class="band" id="company"><div class="wrap split">
+  <div>
+    <h2>The company</h2>
+    <p style="margin-top:14px">Sovereign Overland LLC is a Utah limited liability company, owner-operated and small on purpose. Besides this teaching brand, it builds focused software for independent professionals, privacy first, and never sells user data.</p>
+  </div>
+  <div class="faq" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+    <div><h3>Legal name</h3><p>Sovereign Overland LLC, a Utah limited liability company, based in Farmington, Utah.</p></div>
+    <div><h3>Contact</h3><p>Partnerships, support or press: <a href="mailto:hello@sovereignoverland.co">hello@sovereignoverland.co</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>&copy; <span id="yr"></span> Sovereign Overland LLC, Utah</span>
+  <span>Estimates, not promises. Test everything before you need it.</span>
+  <span><a href="/privacy.html">Privacy</a> · <a href="mailto:hello@sovereignoverland.co">hello@sovereignoverland.co</a></span>
+</div></footer>
+
+<script>
+{
+  const yr=document.getElementById('yr');yr.textContent=new Date().getFullYear();
+  // Stars: seeded so they land the same every load
+  let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const g=document.getElementById('stars');let h='';
+  for(let i=0;i<120;i++){const x=r()*1400,y=r()*380,z=r();h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.6+z*1.4).toFixed(2)}" fill="#eef0e8" opacity="${(0.25+z*0.6).toFixed(2)}"/>`;}
+  g.innerHTML=h;
+  // Launch settings: fill these in when the accounts exist
+  const CONFIG={buttondownUser:'',guideUrl:'',sessionUrl:'',planUrl:''};
+  const f=document.getElementById('subForm'),n=document.getElementById('subNote');
+  if(CONFIG.buttondownUser){f.action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(CONFIG.buttondownUser);}
+  f.addEventListener('submit',e=>{if(!CONFIG.buttondownUser){e.preventDefault();n.textContent='Signups open at launch. Thanks for trying it.';}else{n.textContent='Check your inbox to confirm.';}});
+  const wire=(id,url,msg)=>{const a=document.getElementById(id);if(url){a.href=url;a.target='_blank';a.rel='noopener';}else{a.addEventListener('click',e=>{e.preventDefault();a.textContent=msg;});}};
+  wire('buyBtn',CONFIG.guideUrl,'Available at launch');
+  wire('bookCall',CONFIG.sessionUrl,'Booking opens at launch');
+  wire('bookPlan',CONFIG.planUrl,'Booking opens at launch');
+}
+</script>
 </body>
 </html>
